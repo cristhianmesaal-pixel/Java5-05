@@ -1,0 +1,71 @@
+import java.util.*;
+
+public class Calculadora {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        ArrayList<String> historia = new ArrayList<>();
+
+        int opcion = 0;
+
+        while (opcion != 3) {
+            System.out.println("\n1. Nueva operacion");
+            System.out.println("2. Ver historial");
+            System.out.println("3. Salir");
+            System.out.print("Elige una opcion: ");
+            opcion = sc.nextInt();
+
+            if (opcion == 1) {
+                System.out.print("Numero 1: ");
+                double a = sc.nextDouble();
+
+                System.out.print("Operador (+ - * /): ");
+                String op = sc.next();
+
+                System.out.print("Numero 2: ");
+                double b = sc.nextDouble();
+
+                double resultado = 0;
+
+                if (op.equals("+")) resultado = a + b;
+                else if (op.equals("-")) resultado = a - b;
+                else if (op.equals("*")) resultado = a * b;
+                else if (op.equals("/")) {
+                    if (b == 0) {
+                        System.out.println("division por cero");
+                        continue;
+                    }
+                    resultado = a / b;
+                } else {
+                    System.out.println("Operador no valido");
+                    continue;
+                }
+
+                String operacion = a + " " + op + " " + b + " = " + resultado;
+                historia.add(operacion);
+
+                System.out.println("Resultado: " + resultado);
+            }
+
+            else if (opcion == 2) {
+                System.out.println("\nHistorial:");
+                if (historia.isEmpty()) {
+                    System.out.println("No hay operaciones aun");
+                } else {
+                    for (String s : historia) {
+                        System.out.println(s);
+                    }
+                }
+            }
+
+            else if (opcion == 3) {
+                System.out.println("Saliendo...");
+            }
+
+            else {
+                System.out.println("Opcion invalida");
+            }
+        }
+
+        sc.close();
+    }
+}
